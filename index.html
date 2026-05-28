@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pelu-Pet Spa | Porque ellos también merecen brillar</title>
+    
+    <style>
+        /* Variables de color de la empresa y del juego */
+        :root {
+            --azul-cielo: #89d6f3;
+            --rosa-dulce: #fb9aad;
+            --amarillo-vainilla: #fbdd87;
+            --azul-profundo: #247dd0;
+            --cafe-oscuro: #393122;
+            --blanco-limpieza: #f2f8f9;
+
+            /* Colores del juego */
+            --pink: #ff7eb6;
+            --mint: #8df0dc;
+            --cream: #fff6df;
+            --ink: #3d2d3d;
+            --lav: #b89cff;
+            --good: #31c27c;
+            --warn: #ffb02e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body { 
+            font-family: 'Comic Sans MS', system-ui, -apple-system, sans-serif; 
+            background: linear-gradient(160deg, #ffe1f0, #d8fff7); 
+            color: var(--cafe-oscuro); 
+            line-height: 1.6;
+            touch-action: manipulation;
+        }
+
+        /* Header y Navegación Principal */
+        header.main-header {
+            background: linear-gradient(135deg, var(--azul-cielo), #fff);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--amarillo-vainilla);
+        }
+        
+        .slogan { 
+            color: var(--azul-profundo); 
+            font-weight: bold; 
+            font-size: 1.5rem; 
+            margin-top: 10px;
+            text-shadow: 1px 1px 2px white;
+        }
+
+        nav.main-nav { 
+            background: var(--azul-profundo); 
+            padding: 12px; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        nav.main-nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+        }
+
+        /* Estilos de las Secciones Informativas */
+        section.info-section { 
+            max-width: 1100px; 
+            margin: 40px auto; 
+            padding: 25px; 
+            background: rgba(255, 255, 255, 0.9); 
+            border-radius: 26px; 
+            box-shadow: 0 12px 30px #a66b8a22; 
+        }
+
+        h2.section-title { 
+            color: var(--rosa-dulce); 
+            border-bottom: 4px solid var(--amarillo-vainilla); 
+            display: inline-block; 
+            margin-bottom: 20px; 
+            font-size: 1.8rem;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+        /* Lista de Valores Corporativos */
+        .valores-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .valor-tag { background: var(--azul-cielo); padding: 6px 16px; border-radius: 20px; font-size: 0.95rem; font-weight: bold; color: #1e5a75; }
+
+        /* Tarjetas de Catálogo y Productos */
+        .card { background: #fff; border: 2px solid var(--azul-cielo); border-radius: 20px; padding: 20px; text-align: center; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--rosa-dulce); box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+        .card-icon { font-size: 3.5rem; margin-bottom: 10px; }
+
+        /* ==================================================================
+           ESTILOS EXCLUSIVOS DEL JUEGO (Mantenidos intactos de tu código)
+           ================================================================== */
+        .game-app {
+            width: 100%;
+            margin: auto;
+            padding: 10px 0;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #ffffffcc;
+            border: 3px solid #fff;
+            border-radius: 22px;
+            padding: 10px 12px;
+            box-shadow: 0 8px 24px #bd75a044;
+        }
+        .topbar h1 { font-size: 24px; margin: 0; color: var(--ink); }
+        .topbar p { font-size: 13px; margin: 2px 0 0; }
+        .stats { display: flex; flex-direction: column; gap: 4px; font-size: 16px; background: var(--cream); padding: 8px; border-radius: 16px; color: var(--ink); }
+        .tabs { display: flex; gap: 7px; overflow-x: auto; padding: 10px 0; }
+        .tab { border: 0; border-radius: 999px; background: #fff; padding: 10px 12px; font-weight: 800; color: var(--ink); box-shadow: 0 4px 0 #e2c5d5; white-space:nowrap; cursor: pointer; }
+        .tab.active { background: var(--pink); color: white; transform: translateY(2px); box-shadow: 0 2px 0 #bd4c82; }
+        .tab.done { background: var(--mint); }
+        .stage { display: grid; grid-template-columns: 285px 1fr; gap: 12px; text-align: left; }
+        .order-card, .room { background: #fffdf8; border-radius: 26px; border: 3px solid #fff; box-shadow: 0 12px 30px #a66b8a38; color: var(--ink); }
+        .order-card { padding: 14px; align-self: start; }
+        .ticket-head { font-weight: 900; color: #8d488d; font-size: 1.1rem; }
+        .customer { background: linear-gradient(135deg, #fff0b8, #ffd4e9); border-radius: 20px; padding: 12px; margin: 10px 0; text-align: center; }
+        .avatar { font-size: 48px; }
+        .speech { background: #fff; border-radius: 16px; padding: 8px; margin-top: 6px; font-size: 14px; }
+        .order-card ul { padding-left: 20px; margin: 8px 0; }
+        .order-card li { margin: 6px 0; font-size: 14px; }
+        .doneLine { text-decoration: line-through; color: #389b69; }
+        .timer { font-weight: 900; background: #f3ecff; border-radius: 13px; padding: 8px; text-align: center; }
+        .room { min-height: 520px; padding: 14px; position: relative; overflow: hidden; }
+        .room-title { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+        .room h2 { margin: 0; font-size: 25px; color: var(--ink); }
+        .tip { font-size: 13px; background: #eefcf9; border-radius: 12px; padding: 8px; margin: 8px 0; color: var(--ink); }
+        .scene { position: relative; min-height: 290px; background: linear-gradient(#e4faff,#fff8e8); border-radius: 24px; border: 3px dashed #ffc2de; margin: 10px 0; padding: 12px; overflow: hidden; }
+        
+        /* Renderizado del perrito */
+        .dog { width: 155px; height: 135px; margin: 58px auto 15px; position: relative; }
+        .dog .body { position: absolute; left: 22px; top: 38px; width: 102px; height: 62px; border-radius: 45px; background: var(--fur,#d99a5c); }
+        .dog .head { position: absolute; left: 47px; top: 0; width: 70px; height: 68px; border-radius: 45% 45% 50% 50%; background: var(--fur,#d99a5c); z-index: 2; }
+        .ear { position: absolute; top: 8px; width: 26px; height: 48px; background: #8b5a38; border-radius: 20px; z-index: 1; }
+        .ear.l { left: 31px; transform: rotate(22deg); }
+        .ear.r { left: 105px; transform: rotate(-22deg); }
+        .eye { position: absolute; top: 25px; width: 8px; height: 8px; background: #231; border-radius: 50%; z-index: 3; }
+        .eye.l { left: 66px; }
+        .eye.r { left: 91px; }
+        .nose { position: absolute; left: 78px; top: 42px; width: 13px; height: 9px; background: #30202b; border-radius: 50%; z-index: 3; }
+        .leg { position: absolute; top: 88px; width: 18px; height: 38px; background: var(--fur,#d99a5c); border-radius: 12px; }
+        .leg:nth-child(7) { left: 36px; }
+        .leg:nth-child(8) { left: 67px; }
+        .leg:nth-child(9) { left: 98px; }
+        .tail { position: absolute; left: 116px; top: 41px; width: 42px; height: 16px; background: var(--fur,#d99a5c); border-radius: 20px; transform: rotate(-25deg); }
+        
+        .toolrow, .choices { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-top: 10px; }
+        .bigbtn, .choice { border: 0; border-radius: 18px; background: var(--pink); color: white; font-size: 16px; font-weight: 900; padding: 12px 16px; box-shadow: 0 5px 0 #b94b82; cursor: pointer; }
+        .bigbtn:active, .choice:active { transform: translateY(3px); box-shadow: 0 2px 0 #b94b82; }
+        .choice { background: #fff; color: var(--ink); border: 2px solid #ffd0e3; }
+        .choice.selected { background: var(--mint); border-color: #2fd1b5; }
+        .choice.wrong { background: #ffd3d3; }
+        .progress { height: 19px; background: #eee; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+        .bar { height: 100%; width: 0; background: linear-gradient(90deg,var(--mint),var(--pink)); transition: .2s; }
+        
+        .bubble, .knot, .clip, .hairbit, .earspot { position: absolute; border-radius: 50%; display: grid; place-items: center; font-weight: 900; user-select: none; cursor: pointer; border: 0; }
+        .bubble { background: #fff8; border: 2px solid white; color: #6bc; animation: float 1.8s infinite alternate; }
+        .knot { background: #8b5a38; color: #fff; width: 42px; height: 42px; }
+        .clip { background: #ffeaa0; border: 3px solid #fff; width: 45px; height: 45px; }
+        .clip.good { background: #a7ffd7; }
+        .hairbit { background: #7b4b2a; color: white; width: 38px; height: 38px; }
+        .earspot { background: #ffd0e0; border: 3px solid #fff; width: 42px; height: 42px; }
+        
+        @keyframes float { to { transform: translateY(-8px); } }
+        
+        /* Modales del juego */
+        .modal { position: fixed; inset: 0; background: #42204288; display: grid; place-items: center; padding: 18px; z-index: 2000; }
+        .hidden { display: none; }
+        .modal-card { width: min(430px, 100%); background: #fff; border-radius: 28px; padding: 20px; text-align: center; box-shadow: 0 20px 60px #0005; color: var(--ink); }
+        .starsBig { font-size: 38px; }
+        .scoreline { background: #fff4cc; border-radius: 14px; padding: 8px; margin: 8px 0; }
+
+        footer { background: var(--cafe-oscuro); color: white; padding: 40px 20px; text-align: center; margin-top: 50px; border-radius: 26px 26px 0 0; }
+
+        /* Media Queries Responsivas */
+        @media(max-width: 720px){
+            .stage { grid-template-columns: 1fr; }
+            .order-card { order: 2; }
+            .room { min-height: 500px; padding: 12px; }
+            .tab { padding: 9px 10px; font-size: 13px; }
+            .dog { transform: scale(.95); margin-top: 45px; }
+            .room h2 { font-size: 22px; }
+            nav.main-nav a { margin: 0 5px; font-size: 0.95rem; }
+        }
+    </style>
+    <script src="https://seaverse.ai/_app-runtime.js" defer data-seaverse-app-runtime></script>
+</head>
+<body>
+
+<header class="main-header">
+    <div style="font-size: 80px;">🐶🧼</div>
+    <h1>Pelu-Pet Spa</h1>
+    <p class="slogan">"Porque ellos también merecen brillar"</p>
+</header>
+
+<nav class="main-nav">
+    <a href="#empresa">Empresa</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#productos">Productos</a>
+    <a href="#zona-juego">Videojuego</a>
+</nav>
+
+<section class="info-section" id="empresa">
+    <div class="grid">
+        <div>
+            <h2 class="section-title">Nuestra Misión</h2>
+            <p>Somos una empresa que brinda servicios de spa, higiene y bienestar para mascotas, ofreciendo un trato amoroso, profesional y seguro.</p>
+        </div>
+        <div>
+            <h2 class="section-title">Nuestra Visión</h2>
+            <p>Ser el spa para mascotas más reconocido de la ciudad, destacando por nuestro cuidado especializado, ambiente amigable y servicios innovadores.</p>
+        </div>
+    </div>
+    <div style="margin-top: 30px;">
+        <h2 class="section-title">Valores Pelu-Pet</h2>
+        <div class="valores-list">
+            <span class="valor-tag">🤝 Lealtad</span>
+            <span class="valor-tag">💖 Amor</span>
+            <span class="valor-tag">✊ Respeto</span>
+            <span class="valor-tag">📈 Riqueza</span>
+            <span class="valor-tag">🕊️ Libertad</span>
+            <span class="valor-tag">✨ Honestidad</span>
+            <span class="valor-tag">🎀 Belleza</span>
+            <span class="valor-tag">✅ Responsabilidad</span>
+        </div>
+    </div>
+</section>
+
+<section class="info-section" id="servicios">
+    <h2 class="section-title">Catálogo de Servicios</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="card-icon">🛁</div>
+            <h3>Baño Relajante</h3>
+            <p>Incluye shampoo especial, secado y cepillado para un pelaje brillante.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">✂️</div>
+            <h3>Corte de Pelo</h3>
+            <p>Estilizado según la raza o gusto del dueño para su comodidad.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">👂</div>
+            <h3>Limpieza de Oídos</h3>
+            <p>Cuidado preventivo para evitar infecciones y mantener la higiene.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🐾</div>
+            <h3>Corte de Uñas</h3>
+            <p>Corte adecuado para evitar molestias al caminar.</p>
+        </div>
+    </div>
+</section>
+
+<section class="info-section" id="productos">
+    <h2 class="section-title">Merchandising (Nuestros Productos)</h2>
+    <div class="grid">
+        <div class="card" style="background-color: #fff9e6;">
+            <div class="card-icon">🛏️</div>
+            <h3>Camas Spa</h3>
+            <p>Acolchonadas con el logo de Burbujín.</p>
+        </div>
+        <div class="card" style="background-color: #fff9e6;">
+            <div class="card-icon">🧣</div>
+            <h3>Bandana Spa</h3>
+            <p>Ligera, fresca y con estilo único.</p>
+        </div>
+        <div class="card" style="background-color: #fff9e6;">
+            <div class="card-icon">🐕</div>
+            <h3>Arnés Ajustable</h3>
+            <p>Comodidad y seguridad para paseos.</p>
+        </div>
+    </div>
+</section>
+
+<section class="info-section" id="zona-juego">
+    <h2 class="section-title">Zona de Videojuego Interactivo</h2>
+    
+    <div class="game-app">
+        <header class="topbar">
+          <div><h1>🐾 Pelu-pet Arcade</h1><p id="hint">Atiende pedidos cute de spa para perritos.</p></div>
+          <div class="stats"><span>💰 <b id="coins">0</b></span><span>⭐ <b id="stars">0</b></span></div>
+        </header>
+        
+        <nav class="tabs" id="tabs"></nav>
+        
+        <div class="stage">
+          <aside class="order-card">
+            <div class="ticket-head">Pedido #<span id="orderNum">1</span></div>
+            <div class="customer" id="customerBox"></div>
+            <ul id="orderList"></ul>
+            <div class="timer">⏱ <span id="timer">00:00</span></div>
+          </aside>
+          
+          <section class="room" id="room"></section>
+        </div>
+        
+        <div class="modal hidden" id="modal">
+          <div class="modal-card" id="modalCard"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>Contacto Pelu-Pet</h2>
+    <p>📍 Dirección Ficticia 123 | 📞 555-123-4567</p>
+    <p>📸 @PeluPetSalon | 🌐 www.pelupet.com</p>
+    <br>
+    <p>&copy; 2026 Pelu-Pet Spa - Proyecto Escolar Integrado</p>
+</footer>
+
+<script>
+const stations=[['recepcion','🏪 Recepción'],['bano','🛁 Baño'],['unas','✂️ Uñas'],['pelo','💇 Pelo'],['oidos','👂 Oídos'],['cepillo','🪮 Cepillado'],['entrega','🎁 Entrega']];
+const clients=[ 
+    {name:'Lola',pet:'Mochi',emoji:'👩🏻',dog:'🐶',fur:'#d99a5c',order:{bano:{aroma:'lavanda',temp:'tibio'},pelo:'corte osito',unas:'uñas cortas',oidos:true,cepillo:'desenredado completo'}}, 
+    {name:'Bruno',pet:'Nube',emoji:'👨🏽',dog:'🐩',fur:'#f3ead7',order:{bano:{aroma:'avena',temp:'templado'},pelo:'flequillo redondo',unas:null,oidos:true,cepillo:'cepillado suave'}}, 
+    {name:'Mina',pet:'Rocky',emoji:'👧🏼',dog:'🦮',fur:'#8f633e',order:{bano:{aroma:'coco',temp:'fresco'},pelo:'melena deportiva',unas:'uñas cortas',oidos:null,cepillo:'desenredado completo'}}, 
+    {name:'Tere',pet:'Chispa',emoji:'👵🏼',dog:'🐕',fur:'#c77b44',order:{bano:null,pelo:'corte osito',unas:'uñas cortas',oidos:true,cepillo:null}}
+];
+let idx=0,orderNum=1,current='recepcion',started=false,startTime=0,timerInt=null,coins=0,stars=0;
+let state={};
+const $=s=>document.querySelector(s);
+const room=$('#room');
+
+function newState(){state={done:{},quality:{},wrong:0,submitted:false};}
+function order(){return clients[idx%clients.length].order} 
+function client(){return clients[idx%clients.length]}
+function orderText(o=order()){let a=[]; if(o.bano)a.push(`Baño ${o.bano.temp} de ${o.bano.aroma}`); if(o.pelo)a.push(o.pelo); if(o.unas)a.push(o.unas); if(o.oidos)a.push('limpieza de oídos'); if(o.cepillo)a.push(o.cepillo); return a.join(' + ')}
+function serviceList(){let o=order(), map=[['bano','🛁',o.bano&&`Baño ${o.bano.temp} de ${o.bano.aroma}`],['pelo','💇',o.pelo],['unas','✂️',o.unas],['oidos','👂',o.oidos&&'Limpieza de oídos'],['cepillo','🪮',o.cepillo]];return map.filter(x=>x[2]).map(x=>`<li class="${state.done[x[0]]?'doneLine':''}">${x[1]} ${x[2]}</li>`).join('')}
+function renderShell(){ $('#orderNum').textContent=orderNum; $('#customerBox').innerHTML=`<div class="avatar">${client().emoji} ${client().dog}</div><b>${client().name} y ${client().pet}</b><div class="speech">“Quiero: ${orderText()}.”</div>`; $('#orderList').innerHTML=serviceList(); $('#coins').textContent=coins; $('#stars').textContent=stars; $('#tabs').innerHTML=stations.map(([id,label])=>`<button class="tab ${current==id?'active':''} ${state.done[id]?'done':''}" onclick="go('${id}')">${label}</button>`).join('');}
+function dogHTML(){return `<div class="dog" style="--fur:${client().fur}"><div class="ear l"></div><div class="ear r"></div><div class="head"></div><div class="eye l"></div><div class="eye r"></div><div class="nose"></div><div class="body"></div><div class="leg"></div><div class="leg"></div><div class="leg"></div><div class="tail"></div></div>`}
+
+function go(id){if(!started&&id!=='recepcion'){pop('Primero el pedido','Acepta el pedido en recepción para iniciar el turno.',()=>{});return;}current=id;render();}
+function start(){started=true;startTime=Date.now();clearInterval(timerInt);timerInt=setInterval(()=>{$('#timer').textContent=fmt((Date.now()-startTime)/1000)},500);go('bano')}
+function fmt(s){s=Math.floor(s);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function complete(k,q=100){state.done[k]=true;state.quality[k]=Math.max(state.quality[k]||0,q);pop('¡Listo!','Servicio completado. Puedes ir a otra habitación o entregar.',()=>{render()});renderShell()}
+function skip(k){state.done[k]=true;state.quality[k]=100;render()}
+function notNeeded(k,label){return `<div class="tip">Este pedido no incluye ${label}. Puedes saltarlo sin penalización.</div><button class="bigbtn" onclick="skip('${k}')">Marcar como no necesario</button>`}
+
+function base(title,tip,inner){room.innerHTML=`<div class="room-title"><h2>${title}</h2></div><div class="tip">${tip}</div><div class="scene" id="scene">${dogHTML()}${inner||''}</div>`}
+function render(){renderShell(); const o=order(); if(current==='recepcion')renderReception(); if(current==='bano')renderBath(o); if(current==='unas')renderNails(o); if(current==='pelo')renderHair(o); if(current==='oidos')renderEars(o); if(current==='cepillo')renderBrush(o); if(current==='entrega')renderDelivery();}
+
+function renderReception(){room.innerHTML=`<h2>Mostrador Pelu-pet</h2><div class="tip">Lee la tarjeta. Acepta el pedido y lleva al perrito por las estaciones. Usa clics, arrastres o mantén presionado.</div><div class="scene"><div style="text-align:center;font-size:72px;margin-top:25px">${client().emoji} 🧾 ${client().dog}</div><div class="speech" style="max-width:420px;margin:15px auto">“Quiero: ${orderText()}.”</div></div><div class="toolrow"><button class="bigbtn" onclick="start()">Aceptar pedido</button></div>`}
+function renderBath(o){if(!o.bano)return base('Baño relajante','Sin baño en este pedido.',notNeeded('bano','baño')); let selected={},active=false; base('Baño relajante','Elige aroma y temperatura exactos; luego toca burbujas hasta llenar la barra.',`<div class="progress"><div class="bar" id="bar"></div></div><div class="choices" id="choices">-----</div>`); let c=$('#choices'); c.innerHTML=''; ['lavanda','avena','coco'].forEach(a=>c.innerHTML+=`<button class="choice aroma" onclick="pick(this,'aroma','${a}')">${a}</button>`); ['fresco','tibio','templado'].forEach(t=>c.innerHTML+=`<button class="choice temp" onclick="pick(this,'temp','${t}')">${t}</button>`); window.pick=(el,k,v)=>{if(active)return;selected[k]=v;document.querySelectorAll('.'+k).forEach(b=>b.classList.remove('selected','wrong')); el.classList.add(v===o.bano[k]?'selected':'wrong'); if(v!==o.bano[k])state.wrong+=8; if(selected.aroma&&selected.temp){active=true;spawnBubbles('bano',selected.aroma===o.bano.aroma&&selected.temp===o.bano.temp?100:72)}} }
+function spawnBubbles(k,q){let sc=$('#scene'),bar=$('#bar'),n=0; for(let i=0;i<10;i++){let b=document.createElement('button');b.className='bubble';b.textContent='🫧';b.style.left=20+Math.random()*70+'%';b.style.top=20+Math.random()*55+'%';b.style.width=b.style.height=38+Math.random()*20+'px';b.onclick=()=>{b.remove();bar.style.width=(++n*10)+'%'; if(n>=10)complete(k,q)};sc.appendChild(b)}}
+function renderNails(o){if(!o.unas)return base('Corte de uñas','No necesita uñas hoy.',notNeeded('unas','corte de uñas')); base('Corte de uñas','Corta las 4 uñas tocando solo las zonas brillantes.',`<div class="progress"><div class="bar" id="bar"></div></div>`); let sc=$('#scene'),n=0; [[18,70],[38,78],[60,78],[80,70]].forEach((p,i)=>{let b=document.createElement('button');b.className='clip good';b.textContent='✨';b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.onclick=()=>{b.textContent='✓';b.disabled=true;$('#bar').style.width=(++n*25)+'%'; if(n===4)complete('unas',100)};sc.appendChild(b)});}
+function renderHair(o){if(!o.pelo)return base('Peluquería','No pidió corte de pelo.',notNeeded('pelo','peluquería')); base('Peluquería','Elige el estilo correcto y recorta los mechones con clics.',`<div class="choices"><button class="choice" onclick="hairStyle(this,'corte osito')">corte osito</button><button class="choice" onclick="hairStyle(this,'flequillo redondo')">flequillo redondo</button><button class="choice" onclick="hairStyle(this,'melena deportiva')">melena deportiva</button></div><div class="progress"><div class="bar" id="bar"></div></div>`); window.hairStyle=(el,v)=>{document.querySelectorAll('.choice').forEach(b=>b.disabled=true);let q=v===o.pelo?100:68;el.classList.add(v===o.pelo?'selected':'wrong'); if(q<100)state.wrong+=10; spawnBits('pelo',q,'hairbit','✂️')};}
+function spawnBits(k,q,cls,txt){let sc=$('#scene'),n=0; for(let i=0;i<7;i++){let b=document.createElement('button');b.className=cls;b.textContent=txt;b.style.left=15+Math.random()*70+'%';b.style.top=12+Math.random()*58+'%';b.onclick=()=>{b.remove();$('#bar').style.width=(++n/7*100)+'%'; if(n===7)complete(k,q)};sc.appendChild(b)}}
+function renderEars(o){if(!o.oidos)return base('Limpieza de oídos','No hay limpieza de oídos.',notNeeded('oidos','oídos')); base('Limpieza de oídos','Toca con cuidado los algodoncitos en ambos oídos.',`<div class="progress"><div class="bar" id="bar"></div></div>`); spawnBits('oidos',100,'earspot','🧼')}
+function renderBrush(o){if(!o.cepillo)return base('Cepillado','No pidió cepillado.',notNeeded('cepillo','cepillado')); base('Cepillado y desenredado','Toca o arrastra sobre cada nudo hasta quitarlo.',`<div class="progress"><div class="bar" id="bar"></div></div>`); let sc=$('#scene'),n=0; for(let i=0;i<6;i++){let b=document.createElement('button');b.className='knot';b.textContent='🪢';b.style.left=18+Math.random()*65+'%';b.style.top=22+Math.random()*55+'%';['click','pointermove'].forEach(ev=>b.addEventListener(ev,e=>{if(ev==='pointermove'&&!e.buttons&&!('ontouchstart'in window))return;b.remove();$('#bar').style.width=(++n/6*100)+'%'; if(n===6)complete('cepillo',100)},{once:true}));sc.appendChild(b)}}
+function renderDelivery(){let needed=['bano','pelo','unas','oidos','cepillo'].filter(k=>order()[k]); let missing=needed.filter(k=>!state.done[k]); room.innerHTML=`<h2>Entrega</h2><div class="tip">Revisa la tarjeta. Si falta algo, vuelve a la estación. Cuando esté listo, entrega al cliente.</div><div class="scene"><div style="text-align:center;font-size:70px;margin-top:45px">${client().emoji} 🎀 ${client().dog}</div><div class="speech" style="max-width:380px;margin:15px auto">${missing.length?'Aún faltan: '+missing.join(', '):'¡Qué lindo quedó! Lista la entrega.'}</div></div><div class="toolrow"><button class="bigbtn" onclick="finish()">Entregar y cobrar</button></div>`}
+
+function finish(){if(state.submitted)return;state.submitted=true;clearInterval(timerInt);let secs=(Date.now()-startTime)/1000, needed=['bano','pelo','unas','oidos','cepillo'].filter(k=>order()[k]);let service=needed.reduce((a,k)=>a+(state.done[k]?state.quality[k]||80:0),0)/(needed.length||1);let timeBonus=Math.max(0,100-Math.floor(secs*1.2));let score=Math.max(0,Math.round(service*.75+timeBonus*.25-state.wrong));let gain=Math.max(5,Math.round(score/5));let st=Math.max(1,Math.round(score/25));coins+=gain;stars+=st;pop('Resultado Pelu-pet',`<div class="starsBig">${'⭐'.repeat(Math.min(5,st))}</div><div class="scoreline">Puntuación: <b>${score}/100</b></div><div class="scoreline">Monedas ganadas: <b>${gain}</b></div><div class="scoreline">Tiempo: <b>${fmt(secs)}</b></div>`,nextClient,true)}
+function pop(title,msg,cb,button=false){$('#modalCard').innerHTML=`<h2>${title}</h2><div>${msg}</div><button class="bigbtn" id="ok">${button?'Siguiente cliente':'OK'}</button>`;$('#modal').classList.remove('hidden');$('#ok').onclick=()=>{$('#modal').classList.add('hidden');cb&&cb()}}
+function nextClient(){idx++;orderNum++;newState();started=false;$('#timer').textContent='00:00';current='recepcion';render()}
+
+newState();
+render();
+</script>
+
+</body>
+</html>
